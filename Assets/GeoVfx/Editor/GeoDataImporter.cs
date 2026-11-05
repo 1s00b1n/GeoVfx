@@ -4,7 +4,7 @@ using System.IO;
 
 namespace GeoVfx {
 
-[UnityEditor.AssetImporters.ScriptedImporter(1, "geodata")]
+[UnityEditor.AssetImporters.ScriptedImporter(2, "geodata")]
 class GeoDataImporter : UnityEditor.AssetImporters.ScriptedImporter
 {
     #region ScriptedImporter implementation
@@ -49,7 +49,7 @@ class GeoDataImporter : UnityEditor.AssetImporters.ScriptedImporter
                 array[i] = new Vector3(px, py, data);
             }
 
-            return GeoData.CreateAsset(array);
+            return GeoData.CreateAsset(array, dims.x, dims.y);
         }
         catch (System.Exception e)
         {
@@ -61,4 +61,4 @@ class GeoDataImporter : UnityEditor.AssetImporters.ScriptedImporter
     #endregion
 }
 
-} // namespace GeoVfx
+}
