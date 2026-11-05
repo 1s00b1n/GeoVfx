@@ -9,6 +9,7 @@
     }
   ],
   "dependencies": {
+    "com.unity.ugui": "2.0.0",
     "com.unity.render-pipelines.universal": "17.5.0",
     "com.unity.visualeffectgraph": "17.5.0",
     "jp.keijiro.klak.math": "2.1.0",
