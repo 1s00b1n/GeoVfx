@@ -787,6 +787,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58d9e8f8e0c601fa4aa3b7918a10f759, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _minDistance: 1
+  _minFocusDistance: 0.1
 --- !u!114 &1096281531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -875,6 +877,7 @@ GameObject:
   - component: {fileID: 1165805964}
   - component: {fileID: 1165805965}
   - component: {fileID: 1165805966}
+  - component: {fileID: 1165805967}
   m_Layer: 0
   m_Name: Globe
   m_TagString: Untagged
@@ -959,7 +962,62 @@ MonoBehaviour:
   _barSize: {x: 10, y: 130}
   _margin: 16
   _tickLength: 10
-  _fontSize: 10
+  _fontSize: 13
+--- !u!114 &1165805967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1165805962}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e6689784c034475b372885493921b89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _countries:
+  - name: "\uB300\uD55C\uBBFC\uAD6D"
+    latMin: 33.1
+    latMax: 38.6
+    lonMin: 125
+    lonMax: 129.6
+  - name: "\uC77C\uBCF8"
+    latMin: 30.9
+    latMax: 45.6
+    lonMin: 129.4
+    lonMax: 145.9
+  - name: "\uBBF8\uAD6D"
+    latMin: 24.5
+    latMax: 49.4
+    lonMin: -124.8
+    lonMax: -66.9
+  - name: "\uC778\uB3C4"
+    latMin: 6.7
+    latMax: 35.5
+    lonMin: 68.1
+    lonMax: 97.4
+  - name: "\uD504\uB791\uC2A4"
+    latMin: 41.3
+    latMax: 51.1
+    lonMin: -5.2
+    lonMax: 9.6
+  - name: "\uC2A4\uD398\uC778"
+    latMin: 36
+    latMax: 43.8
+    lonMin: -9.3
+    lonMax: 4.3
+  _mainCamera: {fileID: 1096281529}
+  _cameraController: {fileID: 0}
+  _globe: {fileID: 0}
+  _probe: {fileID: 0}
+  _canvas: {fileID: 0}
+  _globeRadius: 0
+  _padding: 1.2
+  _fitVerticalOnly: 0
+  _placeholder: "\uAD6D\uAC00 \uC120\uD0DD"
+  _size: {x: 160, y: 32}
+  _margin: 16
+  _fontSize: 13
 --- !u!1 &1573482979
 GameObject:
   m_ObjectHideFlags: 0

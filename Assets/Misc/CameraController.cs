@@ -9,10 +9,41 @@ namespace GeoVfx
 {
     sealed class CameraController : MonoBehaviour
     {
+        #region Editable attributes
+
+        [SerializeField] float _minDistance = 1;         // mouse wheel limit
+        [SerializeField] float _minFocusDistance = 0.1f; // SetDistance limit
+
+        #endregion
+
         #region Local variables
 
         float3 _cameraAngles;
         float _cameraDistance;
+
+        #endregion
+
+        #region Public methods (used by CountrySearch)
+
+        // Rotation the camera pivot is heading to (world space)
+        public Quaternion PivotTargetRotation
+        {
+            get
+            {
+                var pivot = transform.parent;
+                var local = (Quaternion)EulerZXY(_cameraAngles);
+                return pivot.parent != null ? pivot.parent.rotation * local : local;
+            }
+        }
+
+        public Vector3 PivotPosition => transform.parent.position;
+
+        // Look straight at the pivot (no tilt)
+        public void ResetAngles() => _cameraAngles = float3(0);
+
+        // Smoothly move the camera to the given distance from the pivot
+        public void SetDistance(float distance)
+          => _cameraDistance = Mathf.Max(_minFocusDistance, distance);
 
         #endregion
 
@@ -53,7 +84,10 @@ namespace GeoVfx
 
             // Mouse wheel (camera distance)
             var d_dist = Input.mouseScrollDelta.y * -0.8f;
-            _cameraDistance = Mathf.Max(1, _cameraDistance + d_dist);
+            // (a focus may have brought the camera closer than _minDistance:
+            // don't snap back, just stop zooming in further)
+            var minDist = Mathf.Min(_minDistance, _cameraDistance);
+            _cameraDistance = Mathf.Max(minDist, _cameraDistance + d_dist);
 
             var z = transform.localPosition.z;
             z = ExpTween.Step(z, -_cameraDistance, 12);

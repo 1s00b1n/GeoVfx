@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace GeoVfx
 {
@@ -67,7 +69,44 @@ namespace GeoVfx
 
         #endregion
 
+        #region Coordinate conversion
+
+        // Latitude / longitude (degrees) -> unit direction in the globe's
+        // local space, without any calibration.
+        public static Vector3 DefaultLatLonToDirection(float lat, float lon)
+        {
+            lat *= Mathf.Deg2Rad;
+            lon *= Mathf.Deg2Rad;
+            var c = Mathf.Cos(lat);
+            return new Vector3(c * Mathf.Cos(lon), Mathf.Sin(lat), c * Mathf.Sin(lon));
+        }
+
+        // Same, with this probe's calibration applied (the exact inverse of
+        // the conversion done in Probe()).
+        public Vector3 LatLonToLocalDirection(float lat, float lon)
+        {
+            lon -= _longitudeOffset;
+            if (_flipLongitude) lon = -lon;
+            if (_flipLatitude) lat = -lat;
+            return DefaultLatLonToDirection(lat, lon);
+        }
+
+        #endregion
+
         #region Probe
+
+        // True when the cursor is over a UI control (dropdown, button...).
+        // The full-screen drag area has no Selectable, so it doesn't count.
+        static bool IsPointerOverControl()
+        {
+            var es = EventSystem.current;
+            if (es == null) return false;
+            var data = new PointerEventData(es) { position = Input.mousePosition };
+            var hits = new System.Collections.Generic.List<RaycastResult>();
+            es.RaycastAll(data, hits);
+            return hits.Count > 0 &&
+                   hits[0].gameObject.GetComponentInParent<Selectable>() != null;
+        }
 
         void Probe()
         {
@@ -153,7 +192,8 @@ namespace GeoVfx
             if (Input.GetMouseButtonUp(0))
             {
                 var moved = ((Vector2)Input.mousePosition - _downPosition).magnitude;
-                if (moved <= _clickTolerance) Probe();
+                if (IsPointerOverControl()) _resultText = null;
+                else if (moved <= _clickTolerance) Probe();
                 else Debug.Log($"GeoDataProbe: ignored (treated as a drag, moved {moved:F0}px).");
             }
         }

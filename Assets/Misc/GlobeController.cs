@@ -19,6 +19,7 @@ namespace GeoVfx
 
         float3? _dragFrom, _dragTo;
         quaternion _rotateFrom;
+        quaternion? _rotateTarget;
 
         #endregion
 
@@ -41,6 +42,18 @@ namespace GeoVfx
 
         #endregion
 
+        #region Public methods
+
+        // Smoothly rotate the globe to the given local rotation.
+        // A mouse drag cancels it.
+        public void RotateTo(Quaternion localRotation)
+        {
+            _dragFrom = _dragTo = null;
+            _rotateTarget = localRotation;
+        }
+
+        #endregion
+
         #region UI event callbacks
 
         public void OnBeginDrag(BaseEventData baseData)
@@ -50,6 +63,7 @@ namespace GeoVfx
 
             data.Use();
 
+            _rotateTarget = null;
             _dragFrom = _dragTo = MouseRayCast();
             _rotateFrom = transform.localRotation;
         }
@@ -70,6 +84,13 @@ namespace GeoVfx
 
         void Update()
         {
+            if (_rotateTarget != null)
+            {
+                var rot = (quaternion)_rotateTarget;
+                transform.localRotation = ExpTween.Step(transform.localRotation, rot, 6);
+                return;
+            }
+
             if (_dragFrom == null || _dragTo == null) return;
 
             var delta = RotationBetween((float3)_dragFrom, (float3)_dragTo);
