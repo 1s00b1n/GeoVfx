@@ -874,6 +874,7 @@ GameObject:
   - component: {fileID: 1165805963}
   - component: {fileID: 1165805964}
   - component: {fileID: 1165805965}
+  - component: {fileID: 1165805966}
   m_Layer: 0
   m_Name: Globe
   m_TagString: Untagged
@@ -934,6 +935,31 @@ MonoBehaviour:
   _longitudeOffset: 0
   _flipLongitude: 0
   _flipLatitude: 0
+--- !u!114 &1165805966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1165805962}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dd7ca7b9eea47b39abc695ad8ae3e1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _canvas: {fileID: 0}
+  _maxValue: 5000000
+  _tickCount: 5
+  _suffix: M
+  _labelDivider: 1000000
+  _hueBottom: 0.6
+  _hueTop: 0
+  _saturation: 0.5
+  _brightness: 1
+  _barSize: {x: 10, y: 130}
+  _margin: 16
+  _tickLength: 10
+  _fontSize: 10
 --- !u!1 &1573482979
 GameObject:
   m_ObjectHideFlags: 0
